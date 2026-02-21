@@ -226,7 +226,6 @@ const items = [
 ];
 
 let spinning = false;
-let currentRotation = 0;
 
 $('#spin').on('click', function(){
   if(spinning) return;
@@ -234,32 +233,25 @@ $('#spin').on('click', function(){
 
   $('#result').hide();
 
-  // 🔥 สุ่มช่องก่อน (0-5)
   const selectedIndex = Math.floor(Math.random() * items.length);
-
-  // 1 ช่อง = 60 องศา
   const degreePerSlice = 360 / items.length;
 
-  // หาตำแหน่ง "กลางช่อง"
   const sliceCenter = (selectedIndex * degreePerSlice) + (degreePerSlice / 2);
 
-  // ลูกศรอยู่ด้านบน → ต้องหมุนให้ช่องไปอยู่ตรง 0°
   const rotateTo = 360 - sliceCenter;
 
-  // หมุนหลายรอบ + ไปยังตำแหน่งที่ต้องการ
-  const totalRotation = (5 * 360) + rotateTo;
+  // หมุน 5 รอบ + ไปตำแหน่งใหม่ (ไม่สะสมค่าเก่า)
+  const finalRotation = (5 * 360) + rotateTo;
 
-  currentRotation += totalRotation;
-
-  $('#inner-wheel').css('transform','rotate('+ currentRotation +'deg)');
+  $('#inner-wheel').css('transform','rotate('+ finalRotation +'deg)');
 
   setTimeout(()=>{
     $('#result').text("คุณได้: " + items[selectedIndex]).fadeIn();
     firework();
     spinning = false;
   },6000);
-
 });
+
 
 function firework(){
   for(let i=0;i<60;i++){
